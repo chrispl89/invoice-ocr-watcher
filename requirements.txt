@@ -1,0 +1,24 @@
+# Podstawowe zależności OCR faktur
+pytesseract==0.3.13
+pdf2image==1.17.0
+Pillow==12.0.0
+opencv-python-headless==4.12.0.88
+pypdf==6.2.0
+rapidfuzz==3.14.3
+python-dateutil==2.9.0.post0
+
+# PDF rendering - PyMuPDF (NIE wymaga Poppler!)
+pymupdf==1.26.6
+
+# Przetwarzanie danych
+pandas==2.3.3
+numpy==2.2.6
+
+# Automatyczne monitorowanie plików
+watchdog==6.0.0
+
+# Dodatkowe zależności (automatycznie instalowane)
+packaging==25.0
+pytz==2025.2
+six==1.17.0
+tzdata==2025.2

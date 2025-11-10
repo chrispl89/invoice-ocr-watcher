@@ -1,0 +1,55 @@
+# Optional: custom replacements and OCR corrections
+# Format: pattern (regex) -> replacement
+
+# Common OCR error corrections
+replacements:
+  # Typical OCR mistakes for Polish characters
+  "l(?=[a-z])": "ł"  # l -> ł when before lowercase letter
+  "Il(?=[A-Z])": "Il"  # keep Il before uppercase
+  
+  # Fix misread digits
+  "O(?=\\d)": "0"  # O -> 0 when near digit
+  "l(?=\\d)": "1"  # l -> 1 when near digit
+  
+  # Fix spaces in amounts
+  "(\\d)\\s+(\\d{3})": "\\1\\2"  # remove spaces between digits
+
+# Patterns to ignore (lines that are not part of invoice content)
+ignore_patterns:
+  - "^\\s*$"  # empty lines
+  - "Strona \\d+ z \\d+"  # page numbering (Polish)
+  - "Page \\d+ of \\d+"  # page numbering (English)
+  - "^-+$"  # horizontal lines
+
+# Field labels (keywords for better recognition)
+field_labels:
+  invoice_number:
+    - "Faktura VAT"
+    - "Nr faktury"
+    - "Numer faktury"
+    - "Invoice No"
+  
+  issue_date:
+    - "Data wystawienia"
+    - "Wystawiono"
+    - "Issue date"
+  
+  sale_date:
+    - "Data sprzedaży"
+    - "Data dokonania sprzedaży"
+    - "Sale date"
+  
+  seller:
+    - "Sprzedawca"
+    - "Wystawca"
+    - "Seller"
+  
+  buyer:
+    - "Nabywca"
+    - "Kupujący"
+    - "Buyer"
+  
+  amounts:
+    net: ["Netto", "Wartość netto", "Net amount"]
+    vat: ["VAT", "Podatek VAT", "Tax"]
+    gross: ["Brutto", "Do zapłaty", "Total", "Amount due"]
