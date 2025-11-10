@@ -23,7 +23,6 @@ if (-not $currentPrincipal.IsInRole([Security.Principal.WindowsBuiltInRole]::Adm
 # Paths
 $PythonExe = Join-Path $ProjectPath ".venv\Scripts\python.exe"
 $WatcherScript = Join-Path $ProjectPath "watcher.py"
-$NSSMPath = "nssm.exe"
 
 # Check if Python exists
 if (-not (Test-Path $PythonExe)) {
